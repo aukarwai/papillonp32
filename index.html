@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>PAPILLON P32 | Shadow Zone Evidence Review</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"></script>
+<style>
+:root{--bg:#050208;--card:#120a1b;--card2:#1b1028;--line:#3d2852;--text:#f7edff;--muted:#bba8ca;--gold:#f2c76b;--green:#83f5ba;--red:#ff7f9a;--orange:#ffbf7a;--blue:#8bd4ff;--violet:#d6a7ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#261039 0%,#050208 48%,#020103 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.wrap{max-width:1180px;margin:0 auto;padding:14px}.hero{border:1px solid rgba(242,199,107,.35);border-radius:22px;background:linear-gradient(135deg,rgba(242,199,107,.12),rgba(20,10,30,.94));padding:16px;margin-bottom:12px}.kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:900}.title{font-size:clamp(28px,7vw,54px);font-weight:950;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px;line-height:1.45}.pill{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:999px;padding:5px 8px;font-size:11px;font-weight:850;white-space:nowrap;display:inline-block;margin:2px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}.card{grid-column:span 12;border:1px solid var(--line);border-radius:18px;background:rgba(18,10,27,.92);padding:12px;box-shadow:0 12px 28px rgba(0,0,0,.24)}@media(min-width:760px){.half{grid-column:span 6}.third{grid-column:span 4}.wide{grid-column:span 8}}.cardTitle{font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.big{font-size:clamp(24px,6vw,44px);font-weight:950;letter-spacing:-.03em}.metric{font-size:24px;font-weight:950}.small{font-size:12px;color:var(--muted);line-height:1.4}.kv{display:grid;grid-template-columns:1fr auto;gap:6px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:8px;font-size:12px}.bar{height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:6px}.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--red),var(--orange),var(--green));transition:width .25s ease}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--orange)}.gold{color:var(--gold)}.blue{color:var(--blue)}.violet{color:var(--violet)}button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--text);border-radius:12px;padding:8px 10px;font-weight:900;font-size:12px}.log{max-height:220px;overflow:auto;font:10px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d7cbe6;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px;white-space:pre-wrap}.tagrow{display:flex;flex-wrap:wrap;gap:4px}.dangerBox{border-color:rgba(255,127,154,.5)}.papillonExportBox{display:none;margin-top:10px;border:1px solid rgba(131,245,186,.45);background:rgba(5,20,12,.72);border-radius:14px;padding:10px}.papillonExportBox.show{display:block}.papillonExportBox textarea{width:100%;height:190px;background:#050806;color:#caffd9;border:1px solid rgba(131,245,186,.35);border-radius:10px;padding:8px;font:10px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace}.papillonExportActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.oktxt{color:var(--green)}.ambertxt{color:var(--orange)}.badtxt{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">PAPILLON P32 · SHADOW ZONE EVIDENCE REVIEW · PAPER CANDIDATE OUTCOME LEDGER · NO EXECUTION</div>
+    <div class="title">Shadow Zone Evidence Review</div>
+    <div class="sub">P32 mounts above the working P31 zone brain. It watches each shadow candidate band as a paper hypothesis, records favorable/adverse movement, target-tier hits, invalidation events, maturity, and evidence score. It remains paper-forward only: no buy/sell, no live execution, no leverage, no PnL, and no certainty commands.</div>
+    <div class="tagrow" style="margin-top:10px"><span class="pill bad">NO ENTRY COMMAND</span><span class="pill bad">NO BUY / SELL</span><span class="pill">NO LEVERAGE</span><span class="pill violet">P28 BODY PRESERVED</span><span class="pill gold">P32 EVIDENCE BRAIN ACTIVE</span><span class="pill blue">DEPTH GRAVITY</span></div>
+  </div>
+
+  <main class="grid">
+    <section class="card third">
+      <div class="cardTitle">Live Price Pulse</div>
+      <div class="big" id="livePrice">—</div>
+      <div class="tagrow"><span class="pill" id="priceDelta">Δ —</span><span class="pill" id="feedBadge">CONNECTING</span><span class="pill" id="candleBadge">CANDLES 0</span></div>
+      <div class="small" id="feedSub">Opening Papillon bloodstream…</div>
+    </section>
+
+    <section class="card third">
+      <div class="cardTitle">Field Permission</div>
+      <div class="big" id="permissionMain">BOOT</div>
+      <div class="small" id="permissionSub">Waiting for feed and candle memory.</div>
+      <div class="tagrow"><span class="pill" id="freshBadge">FRESHNESS —</span><span class="pill" id="memoryBadge">MEMORY —</span><span class="pill" id="poisonBadge">POISON —</span></div>
+    </section>
+
+    <section class="card third">
+      <div class="cardTitle">P29 Logical Bias</div>
+      <div class="big" id="biasMain">NO DIRECTION</div>
+      <div class="small" id="biasSub">Bias watch is not an entry command.</div>
+      <div class="tagrow"><span class="pill" id="postureBadge">POSTURE —</span><span class="pill" id="chaseBadge">CHASE —</span></div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">P30 Direction Bias Fusion</div>
+      <div class="big" id="p30BiasMain">NO DIRECTION</div>
+      <div class="small" id="p30BiasSub">Fused direction is advisory only. It is not an entry command.</div>
+      <div class="kv"><div>Bias strength</div><div id="p30Strength">0%</div></div>
+      <div class="bar"><div class="fill" id="p30StrengthFill"></div></div>
+      <div class="tagrow" style="margin-top:8px"><span class="pill" id="p30Maturity">MATURITY —</span><span class="pill" id="p30Conflict">CONFLICT —</span><span class="pill" id="p30Agreement">AGREEMENT —</span></div>
+    </section>
+
+    <section class="card wide">
+      <div class="cardTitle">P31 Shadow Candidate Zone</div>
+      <div class="big" id="p31ZoneMain">NO ZONE</div>
+      <div class="small" id="p31ZoneSub">Awaiting clean P30 direction, fresh feed, and low-conflict field.</div>
+      <div class="tagrow" style="margin-top:8px"><span class="pill" id="p31Band">BAND —</span><span class="pill" id="p31Invalidation">INVALIDATION —</span><span class="pill" id="p31Target">TARGET TIER —</span><span class="pill" id="p31Quality">QUALITY —</span></div>
+      <div class="kv"><div>Candidate band</div><div id="p31CandidateBand">—</div></div>
+      <div class="kv"><div>Invalidation border</div><div id="p31InvalidationBorder">—</div></div>
+      <div class="kv"><div>Target tier ladder</div><div id="p31TargetTier">—</div></div>
+      <div class="kv"><div>Zone maturity</div><div id="p31ZoneMaturity">—</div></div>
+      <div class="bar"><div class="fill" id="p31ZoneQualityFill"></div></div>
+      <div class="small">Candidate zone is paper-forward only. It is a map for chart confirmation, not an instruction to enter.</div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">P31 Adaptive Zone Physics</div>
+      <div class="kv"><div>Sequential evidence</div><div id="p31Sequential">—</div></div>
+      <div class="kv"><div>Conformal buffer</div><div id="p31Conformal">—</div></div>
+      <div class="kv"><div>Optimal-stopping posture</div><div id="p31OptimalStop">—</div></div>
+      <div class="kv"><div>Lyapunov stability</div><div id="p31Lyapunov">—</div></div>
+      <div class="small">Uses sequential analysis, conformal prediction, optimal-stopping discipline, Lyapunov stability and extreme-value quarantine to avoid late/chase zones.</div>
+    </section>
+
+    <section class="card wide">
+      <div class="cardTitle">P32 Shadow Zone Evidence Monitor</div>
+      <div class="big" id="p32State">AWAITING PAPER ZONE</div>
+      <div class="small" id="p32Sub">P32 records paper outcomes only. It does not authorize action.</div>
+      <div class="tagrow" style="margin-top:8px"><span class="pill" id="p32Outcome">OUTCOME —</span><span class="pill" id="p32MFE">MFE —</span><span class="pill" id="p32MAE">MAE —</span><span class="pill" id="p32Age">AGE —</span><span class="pill" id="p32Score">SCORE —</span></div>
+      <div class="kv"><div>Active paper hypothesis</div><div id="p32ActiveHypothesis">—</div></div>
+      <div class="kv"><div>Target-tier evidence</div><div id="p32TargetEvidence">—</div></div>
+      <div class="kv"><div>Invalidation evidence</div><div id="p32InvalidationEvidence">—</div></div>
+      <div class="kv"><div>Adaptive review verdict</div><div id="p32ReviewVerdict">—</div></div>
+      <div class="bar"><div class="fill" id="p32EvidenceFill"></div></div>
+      <div class="tagrow" style="margin-top:8px"><button id="p32ExportBtn" type="button" onclick="window.PapillonP32ExportNow&&window.PapillonP32ExportNow(event)">Export P32 Evidence</button><button id="p32ClearEvidenceBtn" type="button" onclick="window.PapillonP32ClearLedger&&window.PapillonP32ClearLedger()">Clear P32 Ledger</button></div>
+      <div class="small ambertxt" id="p32ExportFallbackHint">If the panel does not open, refresh once and tap Export again. Export binding is now hardwired, not inline-scoped.</div>
+      <div class="papillonExportBox" id="p32ExportBox"><div class="small oktxt" id="p32ExportStatus">P32 evidence export ready.</div><textarea id="p32ExportText" readonly></textarea><div class="papillonExportActions"><button id="p32DownloadEvidenceBtn" type="button">Download JSON</button><button id="p32ShareEvidenceBtn" type="button">Share / Save</button><button id="p32CopyEvidenceBtn" type="button">Copy JSON</button><button id="p32CloseExportBtn" type="button">Close</button></div></div>
+      <div class="small">P32 arms a paper hypothesis only when P31 shows a clean, non-late candidate band with enough quality. Then it measures MFE/MAE, target-tier hits, invalidation, and timeout. It is still not a trade command.</div>
+    </section>
+
+    <section class="card wide">
+      <div class="cardTitle">P32 Paper Outcome Ledger</div>
+      <div class="log" id="p32Ledger">Awaiting P32 paper evidence…</div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">P31 Zone Ledger</div>
+      <div class="log" id="p31Ledger">Awaiting P31 zone cycle…</div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">Mathematical Evidence Fusion</div>
+      <div class="kv"><div>Itô drift mass</div><div id="p30PriceMass">—</div></div>
+      <div class="kv"><div>Depth gravity mass</div><div id="p30DepthMass">—</div></div>
+      <div class="kv"><div>Entropy/chaos penalty</div><div id="p30ThermalMass">—</div></div>
+      <div class="kv"><div>Dempster conflict K</div><div id="p30FusionK">—</div></div>
+      <div class="small">Uses selected theory-source logic: Itô/SDE drift, Dempster-Shafer fusion, information entropy, sequential evidence, optimal-transport-style depth imbalance, and extreme-value quarantine.</div>
+    </section>
+
+    <section class="card wide">
+      <div class="cardTitle">P30 Direction Ledger</div>
+      <div class="log" id="p30Ledger">Awaiting P30 bias cycle…</div>
+    </section>
+
+    <section class="card third dangerBox">
+      <div class="cardTitle">P32 Authority Seal</div>
+      <div class="metric bad">NO EXECUTION</div>
+      <div class="small">P32 may record shadow candidate outcomes, target-tier hits, adverse movement, and invalidation evidence. It may not instruct live action or live side command.</div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">Trade Readiness Score</div>
+      <div class="big" id="readinessMain">0 / 100</div>
+      <div class="bar"><div class="fill" id="readinessFill"></div></div>
+      <div class="small" id="readinessSub">Score is attention-readiness only. It is not permission to enter.</div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">Physics Field</div>
+      <div class="kv"><div>Gravity depth pressure</div><div id="gravityPressure">—</div></div>
+      <div class="kv"><div>Liquidity flow lean</div><div id="flowLean">—</div></div>
+      <div class="kv"><div>Thermal entropy pressure</div><div id="entropyPressure">—</div></div>
+      <div class="kv"><div>Micro lean</div><div id="microLean">—</div></div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">Depth Gravity Authority</div>
+      <div class="big" id="depthMain">DEPTH WAIT</div>
+      <div class="small" id="depthSub">Waiting for Papillon depth gravity stream.</div>
+      <div class="tagrow"><span class="pill" id="depthAge">DEPTH AGE —</span><span class="pill" id="depthPressure">PRESSURE —</span><span class="pill" id="depthLean">LEAN —</span><span class="pill" id="depthSpread">SPREAD —</span></div>
+      <div class="kv"><div>Bid notional</div><div id="depthBidNotional">—</div><div>Ask notional</div><div id="depthAskNotional">—</div><div>Imbalance</div><div id="depthImbalance">—</div></div>
+      <div class="bar"><div class="fill" id="depthFill"></div></div>
+    </section>
+
+    <section class="card half">
+      <div class="cardTitle">P29 Reason Ledger</div>
+      <div class="log" id="reasonLog">Awaiting logic cycle…</div>
+    </section>
+
+    <section class="card dangerBox">
+      <div class="cardTitle">Authority Lock</div>
+      <div class="big bad">EXECUTION DENIED</div>
+      <div class="small">P32 may display candidate bands and paper evidence outcomes for review. It may not say execute, buy, sell, use leverage, allocate position size, or promise certainty.</div>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+"use strict";
+const PAPILLON_SYMBOL="1000PEPE-USDT";
+const PAPILLON_BLOODSTREAM_WS="wss://open-api-swap.bingx.com/swap-market";
+const PAPILLON_PRICE_PULSE_CHANNEL="1000PEPE-USDT@ticker";
+const PAPILLON_DEPTH_GRAVITY_CHANNEL="1000PEPE-USDT@depth20";
+const PAPILLON_REST_KLINES=[
+ "https://open-api.bingx.com/openApi/swap/v3/quote/klines?symbol=1000PEPE-USDT&interval=1m&limit=1440",
+ "https://open-api.bingx.com/openApi/swap/v2/quote/klines?symbol=1000PEPE-USDT&interval=1m&limit=1440"
+];
+const STORE_CANDLES="PAPILLON_P31_1000PEPE_CANDLES_V1";
+const STORE_P32="PAPILLON_P32_ZONE_EVIDENCE_V1";
+const MAX_CANDLES=4320, TICK_MULT=1e7;
+const P29={price:null,prevPrice:null,lastTickAt:0,ws:null,candles:[],depth:null,lastDepthAt:0,session:Math.random().toString(36).slice(2,8).toUpperCase(),lastBias:"NO DIRECTION",lastPosture:"BOOT",lastP30Bias:"NO DIRECTION",lastP30Maturity:"—",lastP31Zone:"NO ZONE",lastP31Maturity:"—"};
+const P32={active:null,ledger:[],lastState:"AWAITING PAPER ZONE",cooldownUntil:0,lastArmAt:0};
+function q(id){return document.getElementById(id)}
+function set(id,v){const e=q(id); if(e)e.textContent=v}
+function cls(id,c){const e=q(id); if(e)e.className=c}
+function pct(n){return Math.max(0,Math.min(100,Math.round(n||0)))}
+function now(){return Date.now()}
+function fmtPrice(p){return p?Number(p).toFixed(7):"—"}
+function p29Log(msg){const e=q("reasonLog"); if(!e)return; const t=new Date().toLocaleTimeString("en-GB",{hour12:false}); e.textContent=`[${t}] ${msg}\n`+e.textContent.slice(0,5000)}
+function savePapillonCandles(){try{localStorage.setItem(STORE_CANDLES,JSON.stringify(P29.candles.slice(-MAX_CANDLES)))}catch(e){}}
+function loadPapillonCandles(){try{const arr=JSON.parse(localStorage.getItem(STORE_CANDLES)||"[]"); if(Array.isArray(arr)){P29.candles=arr.filter(c=>c&&c.t&&c.c).slice(-MAX_CANDLES); p29Log("Restored "+P29.candles.length+" Papillon candles from memory")}}catch(e){}}
+async function bootstrapPapillonCandles(){let loaded=false; for(const url of PAPILLON_REST_KLINES){try{const r=await fetch(url,{cache:"no-store"}); const j=await r.json(); const data=Array.isArray(j)?j:(Array.isArray(j.data)?j.data:[]); if(data.length){P29.candles=data.map(k=>Array.isArray(k)?{t:+k[0]||+k[6]||Date.now(),o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]||0}:{t:+(k.time||k.openTime||k.T||k.t||Date.now()),o:+(k.open||k.o),h:+(k.high||k.h),l:+(k.low||k.l),c:+(k.close||k.c),v:+(k.volume||k.v||0)}).filter(c=>c.c>0&&c.h>0&&c.l>0).slice(-MAX_CANDLES); if(P29.candles.length){P29.price=P29.candles[P29.candles.length-1].c;P29.lastTickAt=now();savePapillonCandles();loaded=true;p29Log("Bootstrapped "+P29.candles.length+" Papillon candles from BingX REST");break}}}catch(e){}} if(!loaded)p29Log("REST bootstrap unavailable; Papillon candles will build from live pulse")}
+function minuteBucket(ts){return Math.floor(ts/60000)*60000}
+function updatePapillonCandle(price,ts){if(!price||price<=0)return; const t=minuteBucket(ts||now()); let last=P29.candles[P29.candles.length-1]; if(last&&last.t===t){last.h=Math.max(+last.h,price);last.l=Math.min(+last.l,price);last.c=price;last.v=(+last.v||0)+1;P29.candles[P29.candles.length-1]=last}else{const prev=last?+last.c:price;P29.candles.push({t,o:prev,h:Math.max(prev,price),l:Math.min(prev,price),c:price,v:1})} if(P29.candles.length>MAX_CANDLES)P29.candles=P29.candles.slice(-MAX_CANDLES); savePapillonCandles()}
+async function decodePapillonPulse(data){if(typeof data==="string")return data; let buf=null; if(data instanceof Blob)buf=await data.arrayBuffer(); else if(data instanceof ArrayBuffer)buf=data; if(!buf)return ""; try{if(window.pako)return window.pako.ungzip(new Uint8Array(buf),{to:"string"})}catch(e){} try{return new TextDecoder("utf-8").decode(buf)}catch(e){return ""}}
+function extractPricePulse(d){const arr=[d&&d.data,d&&d.tick,d]; for(const o of arr){if(!o||typeof o!=="object")continue; const p=o.lastPrice??o.price??o.close??o.c??o.last??o.lp??o.latestPrice; const n=parseFloat(p); if(n>0)return n} return null}
+function extractDepthGravity(d){const data=d&&d.data; if(!data||typeof data!=="object")return null; const bids=Array.isArray(data.bids)?data.bids:null; const asks=Array.isArray(data.asks)?data.asks:null; if(!bids||!asks)return null; return {bids,asks,dataType:d.dataType||"",ts:now()}}
+function parseDepthSide(side){return (Array.isArray(side)?side:[]).map(x=>Array.isArray(x)?{p:parseFloat(x[0]),q:parseFloat(x[1])}:x&&typeof x==="object"?{p:parseFloat(x.price??x.p),q:parseFloat(x.qty??x.q??x.quantity)}:{p:NaN,q:NaN}).filter(x=>x.p>0&&x.q>0)}
+function updateDepthGravityField(depth){const bids=parseDepthSide(depth.bids).sort((a,b)=>b.p-a.p); const asks=parseDepthSide(depth.asks).sort((a,b)=>a.p-b.p); if(!bids.length||!asks.length)return; const bestBid=bids[0],bestAsk=asks[0]; const bidNotional=bids.reduce((s,x)=>s+x.p*x.q,0), askNotional=asks.reduce((s,x)=>s+x.p*x.q,0); const bidQty=bids.reduce((s,x)=>s+x.q,0), askQty=asks.reduce((s,x)=>s+x.q,0); const mid=(bestBid.p+bestAsk.p)/2; const spreadTicks=(bestAsk.p-bestBid.p)*TICK_MULT; const imbalance=(bidNotional-askNotional)/Math.max(1e-12,bidNotional+askNotional); const micro=(bestAsk.p*bestBid.q+bestBid.p*bestAsk.q)/Math.max(1e-12,bestBid.q+bestAsk.q); const microLeanTicks=(micro-mid)*TICK_MULT; const topBidShare=(bestBid.p*bestBid.q)/Math.max(1e-12,bidNotional); const topAskShare=(bestAsk.p*bestAsk.q)/Math.max(1e-12,askNotional); const concentration=Math.max(topBidShare,topAskShare); const pressure=pct(Math.abs(imbalance)*82+Math.min(12,Math.max(0,spreadTicks))*1.5+concentration*18); let lean="BALANCED"; if(imbalance>=0.08)lean="LONG"; else if(imbalance<=-0.08)lean="SHORT"; P29.depth={bids,asks,bidNotional,askNotional,bidQty,askQty,bestBid:bestBid.p,bestAsk:bestAsk.p,mid,spreadTicks,imbalance,micro,microLeanTicks,concentration,pressure,lean,dataType:depth.dataType}; P29.lastDepthAt=depth.ts||now()}
+function computeGravityDepthAuthority(logic){if(!P29.depth||!P29.lastDepthAt)return {status:"DEPTH WAIT",level:"warn",note:"Waiting for Papillon partial book depth.",age:null,pressure:0,lean:"—"}; const ageSec=Math.floor((now()-P29.lastDepthAt)/1000); const d=P29.depth; if(ageSec>20)return {status:"DEPTH STALE",level:"bad",note:"Depth gravity stale. Stand down from depth interpretation.",age:ageSec,pressure:d.pressure,lean:d.lean}; const bias=logic&&logic.bias?logic.bias:"NO DIRECTION"; const expected=bias.includes("LONG")?"LONG":bias.includes("SHORT")?"SHORT":"BALANCED"; const opp=expected!=="BALANCED"&&d.lean!=="BALANCED"&&d.lean!==expected; const sup=expected!=="BALANCED"&&d.lean===expected; const thin=(Math.abs(d.imbalance)>=0.34&&d.pressure>=58)||d.spreadTicks>=8; if(opp&&d.pressure>=45)return {status:"DEPTH OPPOSES BIAS",level:"bad",note:`Book leans ${d.lean} while P29 bias is ${expected}. Throttle / no chase.`,age:ageSec,pressure:d.pressure,lean:d.lean}; if(sup&&d.pressure>=45)return {status:"DEPTH SUPPORTS BIAS",level:"good",note:`Book leans ${d.lean} with P29 bias. Still no entry command.`,age:ageSec,pressure:d.pressure,lean:d.lean}; if(thin)return {status:"DEPTH PRESSURE",level:"warn",note:"Depth pressure/spread stress elevated. Avoid late chase.",age:ageSec,pressure:d.pressure,lean:d.lean}; return {status:"DEPTH NEUTRAL",level:"warn",note:"Depth live but not decisive.",age:ageSec,pressure:d.pressure,lean:d.lean}}
+function openPapillonBloodstream(){try{if(P29.ws)P29.ws.close()}catch(e){} const ws=new WebSocket(PAPILLON_BLOODSTREAM_WS); P29.ws=ws; ws.binaryType="arraybuffer"; ws.onopen=()=>{p29Log("Papillon bloodstream connected"); set("feedBadge","BINGX LIVE"); cls("feedBadge","pill good"); try{ws.send(JSON.stringify({id:"papillon_p30_"+P29.session+"_price",reqType:"sub",dataType:PAPILLON_PRICE_PULSE_CHANNEL})); ws.send(JSON.stringify({id:"papillon_p30_"+P29.session+"_depth",reqType:"sub",dataType:PAPILLON_DEPTH_GRAVITY_CHANNEL})); p29Log("Subscribed price pulse + depth gravity")}catch(e){p29Log("Papillon subscribe failed")}}; ws.onmessage=async(ev)=>{try{const text=await decodePapillonPulse(ev.data); if(!text)return; if(text==="Ping"||/"ping"/i.test(text)){try{ws.send("Pong")}catch(e){};try{ws.send(JSON.stringify({pong:Date.now()}))}catch(e){};return} let d=null; try{d=JSON.parse(text)}catch(e){return} if(d&&(d.ping||d.Ping)){try{ws.send(JSON.stringify({pong:d.ping||d.Ping}))}catch(e){};return} const depth=extractDepthGravity(d); if(depth)updateDepthGravityField(depth); const p=extractPricePulse(d); if(p>0){P29.prevPrice=P29.price;P29.price=p;P29.lastTickAt=now();updatePapillonCandle(p,P29.lastTickAt)}}catch(e){}}; ws.onerror=()=>p29Log("Papillon bloodstream error"); ws.onclose=()=>{p29Log("Papillon bloodstream closed; reconnecting"); set("feedBadge","RECONNECT"); cls("feedBadge","pill warn"); setTimeout(openPapillonBloodstream,2500)}}
+function rangeTicks(n){const a=P29.candles.slice(-n); if(a.length<2)return 0; return (Math.max(...a.map(c=>c.h))-Math.min(...a.map(c=>c.l)))*TICK_MULT}
+function changeTicks(n){if(P29.candles.length<n+1||!P29.price)return 0; return (P29.price-P29.candles[P29.candles.length-1-n].c)*TICK_MULT}
+function entropyPressure(){const r4=rangeTicks(4),r9=rangeTicks(9),r39=rangeTicks(39),r79=rangeTicks(79); const compression=r79?1-Math.min(1,r9/(r79||1)):0; const heat=r39?Math.min(3,r4/(r39/10||1)):0; return pct((compression*45)+(heat*32)+Math.min(23,r79/18))}
+function computeP29Logic(){const age=P29.lastTickAt?Math.floor((now()-P29.lastTickAt)/1000):9999; const candles=P29.candles.length; const feedFresh=age<=8, feedUsable=age<=25; if(!P29.price||candles<60)return {permission:"BOOT",posture:"STAND DOWN",bias:"NO DIRECTION",readiness:0,chase:"—",poison:false,reason:"Need live price and at least 60 candles."}; const ch4=changeTicks(4), ch9=changeTicks(9), ch13=changeTicks(13), ch39=changeTicks(39), ch79=changeTicks(79); const r9=rangeTicks(9), r39=rangeTicks(39), r79=rangeTicks(79); const thermal=entropyPressure(); const depth=P29.depth; const depthLean=depth?depth.lean:"BALANCED"; const depthPressure=depth?depth.pressure:0; const longForce=Math.max(0,ch4)+Math.max(0,ch9)*0.7+Math.max(0,ch13)*0.45+Math.max(0,ch39)*0.25+(depthLean==="LONG"?depthPressure*2:0); const shortForce=Math.max(0,-ch4)+Math.max(0,-ch9)*0.7+Math.max(0,-ch13)*0.45+Math.max(0,-ch39)*0.25+(depthLean==="SHORT"?depthPressure*2:0); const mirror=(Math.abs(ch9)<80&&r9>=260)||(Math.abs(ch39)<140&&r39>=520); const chaos=r79>=1200||thermal>=82||depthPressure>=75; const poison=mirror||chaos; let bias="NO DIRECTION"; if(mirror)bias="TWO-SIDED MIRROR RISK"; else if(longForce>shortForce*1.18&&longForce>180)bias="LONG BIAS WATCH"; else if(shortForce>longForce*1.18&&shortForce>180)bias="SHORT BIAS WATCH"; const forceEdge=Math.abs(longForce-shortForce); let readiness=pct(20+Math.min(34,forceEdge/8)+Math.min(22,r79/28)+Math.min(18,depthPressure/4)-(poison?38:0)-(feedFresh?0:feedUsable?18:55)); if(candles<720)readiness=Math.min(readiness,45); const late=(r79>=900&&Math.abs(ch4)<60)||(r39>=700&&Math.abs(ch9)<120); const chase=late?"CHASE WARNING":"NO CHASE FLAG"; let permission="FIELD OPEN"; if(!feedUsable)permission="FEED STALE"; else if(candles<720)permission="MEMORY BUILDING"; else if(poison)permission="POISON THROTTLE"; let posture="WATCH"; if(permission==="FEED STALE"||permission==="MEMORY BUILDING")posture="STAND DOWN"; else if(poison||late)posture="THROTTLE"; else if(readiness>=75)posture="STALK"; else if(readiness<45)posture="WATCH ONLY"; const reason=`${permission} · ${bias} · readiness ${readiness}/100 · 4m ${Math.round(ch4)}t · 9m ${Math.round(ch9)}t · 39m ${Math.round(ch39)}t · 79m range ${Math.round(r79)}t · thermal ${thermal}% · depth ${depthLean}/${depthPressure}%`; return {permission,posture,bias,readiness,chase,poison,reason,thermal,depthLean,depthPressure,longForce,shortForce}}
+
+function sigmoid(x){return 1/(1+Math.exp(-x))}
+function clamp01(x){return Math.max(0,Math.min(1,x||0))}
+function signedNorm(x,scale){return Math.max(-1,Math.min(1,(x||0)/(scale||1)))}
+function massFromScore(score){const s=clamp01(Math.abs(score)); const uncertainty=Math.max(0.05,1-s*0.78); const dir=Math.max(0,1-uncertainty); return score>=0?{L:dir,S:0,U:uncertainty}:{L:0,S:dir,U:uncertainty}}
+function combineMass(a,b){const K=a.L*b.S+a.S*b.L; const den=Math.max(0.0001,1-K); return {L:(a.L*b.L+a.L*b.U+a.U*b.L)/den,S:(a.S*b.S+a.S*b.U+a.U*b.S)/den,U:(a.U*b.U)/den,K}}
+function p30Log(msg){const e=q("p30Ledger"); if(!e)return; const t=new Date().toLocaleTimeString("en-GB",{hour12:false}); e.textContent=`[${t}] ${msg}\n`+e.textContent.slice(0,5000)}
+function computeP30Bias(logic){
+ const age=P29.lastTickAt?Math.floor((now()-P29.lastTickAt)/1000):9999;
+ const candles=P29.candles.length;
+ if(!logic||!P29.price||candles<120||age>25)return {bias:"NO DIRECTION",strength:0,maturity:"NO FIELD",conflict:1,agreement:"WAIT",summary:"Need fresh feed and more candle memory.",masses:{price:0,depth:0,thermal:0,K:1},final:{L:0,S:0,U:1}};
+ const ch4=changeTicks(4), ch9=changeTicks(9), ch13=changeTicks(13), ch39=changeTicks(39), ch79=changeTicks(79);
+ const r9=rangeTicks(9), r39=rangeTicks(39), r79=rangeTicks(79);
+ const v1=signedNorm(ch4,260), v2=signedNorm(ch9,420), v3=signedNorm(ch13,520), v4=signedNorm(ch39,900), v5=signedNorm(ch79,1300);
+ const accel=signedNorm((ch4-(ch13/3.25)),300);
+ const itoDrift=0.30*v1+0.24*v2+0.18*v3+0.18*v4+0.10*v5+0.10*accel;
+ const d=P29.depth;
+ const depthScore=d?clamp01(Math.abs(d.imbalance))*Math.sign(d.imbalance)+signedNorm(d.microLeanTicks,90)*0.55:0;
+ const thermal=entropyPressure()/100;
+ const mirror=((Math.abs(ch9)<80&&r9>=260)||(Math.abs(ch39)<140&&r39>=520));
+ const chaos=(r79>=1200||thermal>=0.82||(d&&d.pressure>=75));
+ const entropyPenalty=clamp01(thermal*0.65+(mirror?0.45:0)+(chaos?0.55:0));
+ const mPrice=massFromScore(itoDrift);
+ const mDepth=massFromScore(depthScore);
+ const mThermal={L:0,S:0,U:clamp01(0.35+entropyPenalty*0.65)};
+ const mPD=combineMass(mPrice,mDepth);
+ const mAll=combineMass(mPD,mThermal);
+ let L=mAll.L, S=mAll.S, U=mAll.U;
+ const conflict=clamp01(Math.max(mPD.K,mAll.K, entropyPenalty*0.65));
+ const edge=Math.abs(L-S);
+ let strength=pct((edge*100)*(1-conflict*0.55)*(logic.permission==="FIELD OPEN"?1:0.68));
+ let bias="NO DIRECTION";
+ if(mirror||conflict>=0.72) bias="TWO-SIDED MIRROR RISK";
+ else if(chaos) bias="CHAOS THROTTLE · NO DIRECTION";
+ else if(L>S&&strength>=46&&L>=0.42) bias="LONG BIAS WATCH";
+ else if(S>L&&strength>=46&&S>=0.42) bias="SHORT BIAS WATCH";
+ const late=(r79>=900&&Math.abs(ch4)<60)||(r39>=700&&Math.abs(ch9)<120)||entropyPenalty>=0.74;
+ const expansion=(Math.abs(ch4)>Math.abs(ch13/3.25)&&r39>=280&&!late);
+ let maturity="EARLY / FORMING";
+ if(late)maturity="LATE / DECAYING"; else if(expansion)maturity="EXPANSION"; else if(r79>=650)maturity="MID MOVE";
+ let agreement="NEUTRAL";
+ if(d&&bias.includes("LONG")) agreement=d.lean==="LONG"?"DEPTH AGREES":d.lean==="SHORT"?"DEPTH OPPOSES":"DEPTH NEUTRAL";
+ if(d&&bias.includes("SHORT")) agreement=d.lean==="SHORT"?"DEPTH AGREES":d.lean==="LONG"?"DEPTH OPPOSES":"DEPTH NEUTRAL";
+ if(bias.includes("MIRROR")||bias.includes("CHAOS")) agreement="CONFLICT / QUARANTINE";
+ const summary=`${bias} · strength ${strength}% · ${maturity} · K ${Math.round(conflict*100)}% · drift ${itoDrift.toFixed(2)} · depth ${depthScore.toFixed(2)} · entropy ${Math.round(entropyPenalty*100)}% · ${agreement}`;
+ return {bias,strength,maturity,conflict,agreement,summary,masses:{price:itoDrift,depth:depthScore,thermal:entropyPenalty,K:conflict},final:{L,S,U},poison:mirror||chaos};
+}
+
+
+function priceFromTicks(price,ticks){return fmtPrice((price||0)+(ticks||0)/TICK_MULT)}
+function p31Log(msg){const e=q("p31Ledger"); if(!e)return; const t=new Date().toLocaleTimeString("en-GB",{hour12:false}); e.textContent=`[${t}] ${msg}\n`+e.textContent.slice(0,5000)}
+function computeP31Zone(logic,p30){
+ const age=P29.lastTickAt?Math.floor((now()-P29.lastTickAt)/1000):9999;
+ const candles=P29.candles.length;
+ const price=P29.price;
+ if(!logic||!p30||!price||candles<240||age>25)return {zone:"NO ZONE",side:"NONE",quality:0,band:"—",invalid:"—",targets:"—",maturity:"NO FIELD",sequential:"WAIT",conformal:"—",optimal:"STAND DOWN",lyapunov:"UNSTABLE",summary:"Need fresh feed and more memory before candidate bands."};
+ const ch4=changeTicks(4), ch9=changeTicks(9), ch13=changeTicks(13), ch39=changeTicks(39), ch79=changeTicks(79);
+ const r9=rangeTicks(9), r39=rangeTicks(39), r79=rangeTicks(79);
+ const thermal=entropyPressure();
+ const conflict=p30.conflict||0;
+ const direction=p30.bias.includes("LONG")?1:p30.bias.includes("SHORT")?-1:0;
+ const depth=P29.depth;
+ const depthAgree=(direction===1&&depth&&depth.lean==="LONG")||(direction===-1&&depth&&depth.lean==="SHORT");
+ const depthOppose=(direction===1&&depth&&depth.lean==="SHORT")||(direction===-1&&depth&&depth.lean==="LONG");
+ const late=p30.maturity.includes("LATE")||logic.chase.includes("WARNING")||thermal>=78||r79>=1100;
+ const quarantine=logic.poison||p30.poison||p30.bias.includes("MIRROR")||p30.bias.includes("CHAOS")||conflict>=0.72;
+ if(direction===0)return {zone:"NO ZONE",side:"NONE",quality:0,band:"—",invalid:"—",targets:"—",maturity:p30.maturity,sequential:"INSUFFICIENT",conformal:"—",optimal:"WAIT",lyapunov:"LOW",summary:"No clean directional bias from P30."};
+ if(logic.permission==="FEED STALE"||logic.permission==="MEMORY BUILDING")return {zone:"NO ZONE",side:direction>0?"LONG":"SHORT",quality:0,band:"—",invalid:"—",targets:"—",maturity:p30.maturity,sequential:"BLOCKED",conformal:"—",optimal:"STAND DOWN",lyapunov:"LOW",summary:"Permission gate blocks candidate bands."};
+ if(quarantine)return {zone:"QUARANTINE · NO ZONE",side:direction>0?"LONG":"SHORT",quality:0,band:"—",invalid:"—",targets:"—",maturity:"POISON / CONFLICT",sequential:"REJECT",conformal:"—",optimal:"STAND DOWN",lyapunov:"UNSTABLE",summary:"Mirror/chaos/conflict prevents shadow candidate zone."};
+ const seqScore=pct((p30.strength||0)*0.62+(logic.readiness||0)*0.26+(depthAgree?10:0)-(depthOppose?20:0)-(late?24:0));
+ const pullLow=Math.max(16,Math.min(90, r9*0.07+r39*0.025+(depth?depth.pressure:0)*0.18));
+ const pullHigh=Math.max(pullLow+16,Math.min(240, r9*0.18+r39*0.065+r79*0.025+thermal*0.42+conflict*70));
+ const confBuffer=Math.max(18,Math.min(135, thermal*0.55+conflict*110+(depthOppose?32:0)+(late?45:0)));
+ const invalidTicks=Math.max(70,Math.min(360, r39*0.20+r79*0.055+confBuffer));
+ const targetBase=(p30.strength>=78&&!late&&r79>=760)?900:(p30.strength>=62&&!late?600:350);
+ const targetStretch=(p30.strength>=88&&depthAgree&&thermal<62&&!late)?1200:null;
+ const bandLow=direction>0?priceFromTicks(price,-pullHigh):priceFromTicks(price,pullLow);
+ const bandHigh=direction>0?priceFromTicks(price,-pullLow):priceFromTicks(price,pullHigh);
+ const invalid=direction>0?priceFromTicks(price,-pullHigh-invalidTicks):priceFromTicks(price,pullHigh+invalidTicks);
+ const side=direction>0?"LONG":"SHORT";
+ let zone=side+" SHADOW CANDIDATE BAND";
+ let optimal="WAIT FOR BAND";
+ if(late){zone=side+" LATE · WAIT RESET"; optimal="WAIT RESET / NO CHASE";}
+ else if(seqScore>=78){optimal="HIGH ATTENTION";}
+ else if(seqScore>=58){optimal="WATCH BAND";}
+ else {optimal="LOW QUALITY WATCH";}
+ const quality=late?Math.max(0,seqScore-18):seqScore;
+ const maturity=late?"LATE / CHASE RISK":p30.maturity;
+ const targets=targetStretch?`shadow tiers 350t / 600t / 900t / 1200t`:`shadow tiers 350t / ${targetBase>=600?"600t":"—"} / ${targetBase>=900?"900t":"—"}`;
+ const band=direction>0?`${bandLow} → ${bandHigh}`:`${bandHigh} → ${bandLow}`;
+ const lyap=(quality>=72&&!depthOppose&&thermal<70)?"STABLE":quality>=50?"METASTABLE":"FRAGILE";
+ const conformal=`±${Math.round(confBuffer)}t buffer`;
+ const summary=`${zone} · Q ${quality}% · ${band} · invalid ${invalid} · ${targets} · ${optimal}`;
+ return {zone,side,quality,band,invalid,targets,maturity,sequential:seqScore+"%",conformal,optimal,lyapunov:lyap,summary,pullLow:Math.round(pullLow),pullHigh:Math.round(pullHigh),invalidTicks:Math.round(invalidTicks),targetBase,targetStretch};
+}
+
+function p32Log(msg){const e=q("p32Ledger"); if(!e)return; const t=new Date().toLocaleTimeString("en-GB",{hour12:false}); e.textContent=`[${t}] ${msg}\n`+e.textContent.slice(0,7000)}
+function loadP32Evidence(){try{const raw=localStorage.getItem(STORE_P32); if(raw){const x=JSON.parse(raw); P32.active=x.active||null; P32.ledger=Array.isArray(x.ledger)?x.ledger.slice(-200):[];}}catch(e){P32.active=null;P32.ledger=[]}}
+function saveP32Evidence(){try{localStorage.setItem(STORE_P32,JSON.stringify({active:P32.active,ledger:P32.ledger.slice(-200),savedAt:Date.now()}));}catch(e){}}
+function p32Ticks(a,b){return Math.round((b-a)*TICK_MULT)}
+function p32FavAdv(side,anchor,price){if(!anchor||!price)return {fav:0,adv:0}; const d=p32Ticks(anchor,price); return side==="LONG"?{fav:d,adv:-d}:{fav:-d,adv:d}}
+function p32TargetLabel(mfe){if(mfe>=1200)return "HIT 1200t"; if(mfe>=900)return "HIT 900t"; if(mfe>=600)return "HIT 600t"; if(mfe>=350)return "HIT 350t"; return "FORMING"}
+function p32EvidenceScore(active,invalidated,timeout){const mfe=Math.max(0,active.mfe||0), mae=Math.max(0,active.mae||0); let s=(active.quality||0)*0.28+Math.min(48,mfe/900*48)-Math.min(32,mae/350*32); if(mfe>=350)s+=8; if(mfe>=600)s+=8; if(mfe>=900)s+=8; if(invalidated)s-=32; if(timeout&&mfe<350)s-=18; return pct(s)}
+function p32Arm(p31,p30,logic){const price=P29.price, ts=now(); if(!price||ts<P32.cooldownUntil)return false; const eligible=p31&&p31.side&&p31.side!=="NONE"&&p31.zone.includes("SHADOW CANDIDATE BAND")&&!p31.zone.includes("LATE")&&p31.quality>=66&&logic.permission==="FIELD OPEN"&&!logic.poison&&(p30.conflict||0)<0.62; if(!eligible)return false; if(P32.active&&P32.active.status==="ACTIVE")return false; const id="P32-"+ts+"-"+p31.side; P32.active={id,status:"ACTIVE",side:p31.side,armedAt:ts,armedAtText:new Date(ts).toLocaleString("en-GB"),anchor:price,quality:p31.quality,band:p31.band,invalid:p31.invalid,invalidTicks:p31.invalidTicks||220,targetBase:p31.targetBase||350,targetStretch:p31.targetStretch||null,p31Zone:p31.zone,p30Bias:p30.bias,p30Strength:p30.strength,conflict:p30.conflict||0,depthLean:P29.depth?P29.depth.lean:"—",thermal:logic.thermal||0,mfe:0,mae:0,outcome:"FORMING",score:p31.quality}; P32.lastArmAt=ts; p32Log("ARMED PAPER HYPOTHESIS · "+P32.active.side+" · Q "+P32.active.quality+" · "+P32.active.band); saveP32Evidence(); return true;}
+function p32Finalize(reason,extra){if(!P32.active)return null; const a=P32.active; a.status="CLOSED"; a.closedAt=now(); a.closedAtText=new Date(a.closedAt).toLocaleString("en-GB"); a.closeReason=reason; a.durationSec=Math.floor((a.closedAt-a.armedAt)/1000); a.score=p32EvidenceScore(a,reason.includes("INVALID"),reason.includes("TIMEOUT")); a.outcome=extra&&extra.outcome?extra.outcome:p32TargetLabel(a.mfe); P32.ledger.unshift(a); P32.ledger=P32.ledger.slice(0,200); P32.active=null; P32.cooldownUntil=now()+8*60*1000; p32Log("CLOSED PAPER HYPOTHESIS · "+a.side+" · "+reason+" · MFE "+a.mfe+"t · MAE "+a.mae+"t · score "+a.score+"%"); saveP32Evidence(); return a;}
+function computeP32Evidence(p31,p30,logic){loadP32Evidence(); const price=P29.price, ts=now(); p32Arm(p31,p30,logic); let state="AWAITING PAPER ZONE", sub="No active paper hypothesis.", outcome="OUTCOME —", mfe=0, mae=0, age=0, score=0, activeText="—", targetText="—", invalidText="—", verdict="—"; if(P32.active&&price){const a=P32.active; const fa=p32FavAdv(a.side,a.anchor,price); a.mfe=Math.max(a.mfe||0,fa.fav); a.mae=Math.max(a.mae||0,fa.adv); age=Math.floor((ts-a.armedAt)/1000); const invalidated=a.mae>=a.invalidTicks||logic.poison||p31.zone.includes("QUARANTINE")||p30.bias.includes("MIRROR")||p30.bias.includes("CHAOS")||(a.side==="LONG"&&p30.bias.includes("SHORT"))||(a.side==="SHORT"&&p30.bias.includes("LONG")); const timeout=age>=79*60; const topHit=p32TargetLabel(a.mfe); a.outcome=topHit; a.score=p32EvidenceScore(a,invalidated,timeout); if(invalidated){p32Finalize("INVALIDATION / POISON / OPPOSITE BIAS",{outcome:topHit});} else if(a.mfe>=1200){p32Finalize("HIT 1200t STRETCH",{outcome:topHit});} else if(timeout){p32Finalize("TIMEOUT 79m",{outcome:topHit});} else {state=a.side+" PAPER HYPOTHESIS ACTIVE"; sub="Measuring paper evidence only from anchor "+fmtPrice(a.anchor)+"."; outcome=topHit; mfe=a.mfe; mae=a.mae; score=a.score; activeText=a.side+" · Q "+a.quality+" · anchor "+fmtPrice(a.anchor); targetText="MFE "+a.mfe+"t · tiers 350/600/900"+(a.targetStretch?"/1200":""); invalidText="MAE "+a.mae+"t / invalid "+Math.round(a.invalidTicks)+"t"; verdict=(a.score>=72?"PROMISING PAPER ZONE":a.score>=50?"UNPROVEN / WATCH":"WEAK / FRAGILE"); saveP32Evidence();}}
+ const last=P32.ledger[0]; if(!P32.active&&last){state="LAST PAPER OUTCOME · "+last.outcome; sub=last.side+" · "+last.closeReason+" · "+last.closedAtText; outcome=last.outcome; mfe=last.mfe||0; mae=last.mae||0; age=last.durationSec||0; score=last.score||0; activeText="No active hypothesis"; targetText="Last MFE "+mfe+"t"; invalidText="Last MAE "+mae+"t"; verdict=score>=72?"PAPER EVIDENCE STRONG":score>=50?"PAPER EVIDENCE MIXED":"PAPER EVIDENCE WEAK";}
+ return {state,sub,outcome,mfe,mae,age,score,activeText,targetText,invalidText,verdict,ledger:P32.ledger,active:P32.active};}
+function renderP32Evidence(p32){set("p32State",p32.state); cls("p32State","big "+(p32.state.includes("LONG")?"good":p32.state.includes("SHORT")?"bad":p32.state.includes("WEAK")?"bad":p32.state.includes("AWAITING")?"gold":"warn")); set("p32Sub",p32.sub); set("p32Outcome","OUTCOME "+p32.outcome); cls("p32Outcome","pill "+(String(p32.outcome).includes("900")||String(p32.outcome).includes("1200")?"good":String(p32.outcome).includes("600")?"good":String(p32.outcome).includes("350")?"warn":"blue")); set("p32MFE","MFE "+(p32.mfe||0)+"t"); set("p32MAE","MAE "+(p32.mae||0)+"t"); cls("p32MAE","pill "+((p32.mae||0)>=350?"bad":(p32.mae||0)>=175?"warn":"good")); set("p32Age","AGE "+(p32.age||0)+"s"); set("p32Score","SCORE "+(p32.score||0)+"%"); cls("p32Score","pill "+((p32.score||0)>=72?"good":(p32.score||0)>=50?"warn":"bad")); set("p32ActiveHypothesis",p32.activeText); set("p32TargetEvidence",p32.targetText); set("p32InvalidationEvidence",p32.invalidText); set("p32ReviewVerdict",p32.verdict); if(q("p32EvidenceFill"))q("p32EvidenceFill").style.width=(p32.score||0)+"%";}
+function p32EvidenceFilename(){return "papillon_p32_zone_evidence_"+Date.now()+".json"}
+function makeP32EvidencePayload(){return {stage:"P32_SHADOW_ZONE_EVIDENCE_REVIEW",exportedAt:Date.now(),exportedAtText:new Date().toLocaleString("en-GB"),symbol:PAPILLON_SYMBOL,session:P29.session,price:P29.price,candles:P29.candles.length,depth:P29.depth,active:P32.active,ledger:P32.ledger,ledgerCount:P32.ledger.length,authority:"PAPER_FORWARD_ONLY_NO_EXECUTION",papillonExport:{source:"PAPILLON_P32_THEMED_EXPORT_BRIDGE",downloadFallback:"download_share_copy_textbox",operatorNote:"If iPhone blocks direct download, use Share / Save or Copy JSON."}}}
+function p32EvidenceJson(){return JSON.stringify(makeP32EvidencePayload(),null,2)}
+function setP32ExportStatus(msg,kind){const el=q("p32ExportStatus"); if(el){el.textContent=msg; el.className="small "+(kind==="bad"?"badtxt":kind==="amber"?"ambertxt":"oktxt")}}
+function showP32ExportBox(json,msg){const box=q("p32ExportBox"),txt=q("p32ExportText"); if(txt)txt.value=json; if(box)box.classList.add("show"); setP32ExportStatus(msg||"P32 evidence export ready.","ok")}
+function downloadP32EvidenceJson(json,filename){const blob=new Blob([json],{type:"application/json;charset=utf-8"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; a.rel="noopener"; a.style.display="none"; document.body.appendChild(a); a.click(); setTimeout(()=>{try{document.body.removeChild(a)}catch(e){} try{URL.revokeObjectURL(url)}catch(e){}},2500)}
+async function shareP32EvidenceJson(json,filename){const file=new File([json],filename,{type:"application/json"}); if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Papillon P32 Evidence",text:"Papillon P32 shadow zone evidence JSON"}); return true;} if(navigator.share){await navigator.share({title:"Papillon P32 Evidence",text:json.slice(0,9000)}); return true;} return false;}
+async function copyP32EvidenceJson(json){if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(json); return true;} const txt=q("p32ExportText"); if(txt){txt.focus(); txt.select(); document.execCommand("copy"); return true;} return false;}
+async function exportP32Evidence(ev){try{if(ev&&ev.preventDefault)ev.preventDefault()}catch(e){} let json,filename; try{loadP32Evidence(); json=p32EvidenceJson(); filename=p32EvidenceFilename(); showP32ExportBox(json,"P32 evidence prepared: "+filename); downloadP32EvidenceJson(json,filename); p32Log("P32 evidence export prepared · "+filename+" · bytes "+json.length); setP32ExportStatus("Download triggered. If iPhone blocks it, use Share / Save or Copy JSON below. File: "+filename,"ok");}catch(err){const msg="P32 export failed: "+(err&&err.message?err.message:String(err)); setP32ExportStatus(msg,"bad"); p32Log(msg); try{alert(msg)}catch(e){}}}
+function wireP32ExportButtons(){
+ const ex=q("p32ExportBtn"), dl=q("p32DownloadEvidenceBtn"), sh=q("p32ShareEvidenceBtn"), cp=q("p32CopyEvidenceBtn"), cl=q("p32CloseExportBtn"), clear=q("p32ClearEvidenceBtn");
+ if(ex)ex.onclick=(ev)=>{exportP32Evidence(ev)};
+ if(clear)clear.onclick=()=>{clearP32Evidence()};
+ if(dl)dl.onclick=()=>{try{const json=q("p32ExportText")&&q("p32ExportText").value?q("p32ExportText").value:p32EvidenceJson(); downloadP32EvidenceJson(json,p32EvidenceFilename()); setP32ExportStatus("Download triggered again.","ok")}catch(e){setP32ExportStatus("Download failed: "+(e&&e.message?e.message:String(e)),"bad")}};
+ if(sh)sh.onclick=async()=>{try{const json=q("p32ExportText")&&q("p32ExportText").value?q("p32ExportText").value:p32EvidenceJson(); const ok=await shareP32EvidenceJson(json,p32EvidenceFilename()); setP32ExportStatus(ok?"Share sheet opened.":"Share not available; use Copy JSON.","ok")}catch(e){setP32ExportStatus("Share failed/cancelled. Use Download or Copy JSON.","amber")}};
+ if(cp)cp.onclick=async()=>{try{const json=q("p32ExportText")&&q("p32ExportText").value?q("p32ExportText").value:p32EvidenceJson(); await copyP32EvidenceJson(json); setP32ExportStatus("P32 evidence JSON copied.","ok")}catch(e){setP32ExportStatus("Copy failed. Select the text manually.","bad")}};
+ if(cl)cl.onclick=()=>{const box=q("p32ExportBox"); if(box)box.classList.remove("show")};
+}
+function clearP32Evidence(){P32.active=null;P32.ledger=[];P32.cooldownUntil=0;saveP32Evidence();p32Log("P32 paper evidence ledger cleared");render();}
+
+function render(){const logic=computeP29Logic(); const p30=computeP30Bias(logic); const p31=computeP31Zone(logic,p30); const p32=computeP32Evidence(p31,p30,logic); set("livePrice",fmtPrice(P29.price)); let delta="Δ —"; if(P29.price&&P29.prevPrice){const d=(P29.price-P29.prevPrice)*TICK_MULT; delta="Δ "+Math.round(d)+"t"; cls("priceDelta",d>=0?"pill good":"pill bad")} set("priceDelta",delta); set("candleBadge","CANDLES "+P29.candles.length); const age=P29.lastTickAt?Math.floor((now()-P29.lastTickAt)/1000):9999; set("feedSub",PAPILLON_SYMBOL+" · "+(P29.lastTickAt?new Date(P29.lastTickAt).toLocaleTimeString("en-GB",{hour12:false}):"waiting")); if(age<=8){set("freshBadge","FRESH");cls("freshBadge","pill good")}else if(age<=25){set("freshBadge","AGING");cls("freshBadge","pill warn")}else{set("freshBadge","STALE");cls("freshBadge","pill bad")} set("memoryBadge",P29.candles.length>=1600?"P28 READY":P29.candles.length>=720?"P29 WARM":"BUILDING"); cls("memoryBadge",P29.candles.length>=720?"pill good":"pill warn"); set("poisonBadge",logic.poison?"POISON WATCH":"POISON 0"); cls("poisonBadge",logic.poison?"pill warn":"pill good"); set("permissionMain",logic.permission); cls("permissionMain","big "+(logic.permission==="FIELD OPEN"?"good":logic.permission.includes("POISON")?"warn":"bad")); set("permissionSub",logic.reason); set("biasMain",logic.bias); cls("biasMain","big "+(logic.bias.includes("LONG")?"good":logic.bias.includes("SHORT")?"bad":logic.bias.includes("MIRROR")?"warn":"gold")); set("biasSub",logic.bias==="NO DIRECTION"?"No clean directional evidence yet.":logic.bias+" is not an entry command."); set("postureBadge","POSTURE "+logic.posture); cls("postureBadge","pill "+(logic.posture==="STALK"?"good":logic.posture==="THROTTLE"?"warn":logic.posture==="STAND DOWN"?"bad":"blue")); set("chaseBadge",logic.chase); cls("chaseBadge","pill "+(logic.chase.includes("WARNING")?"warn":"good")); set("readinessMain",logic.readiness+" / 100"); q("readinessFill").style.width=logic.readiness+"%"; set("readinessSub",logic.reason); set("entropyPressure",(logic.thermal||0)+"%"); set("gravityPressure",logic.depthPressure+"%"); set("flowLean",logic.depthLean); set("microLean",P29.depth?Math.round(P29.depth.microLeanTicks)+"t":"—");
+ set("p30BiasMain",p30.bias); cls("p30BiasMain","big "+(p30.bias.includes("LONG")?"good":p30.bias.includes("SHORT")?"bad":p30.bias.includes("MIRROR")||p30.bias.includes("CHAOS")?"warn":"gold"));
+ set("p30BiasSub",p30.summary); set("p30Strength",p30.strength+"%"); if(q("p30StrengthFill"))q("p30StrengthFill").style.width=p30.strength+"%";
+ set("p30Maturity",p30.maturity); cls("p30Maturity","pill "+(p30.maturity.includes("DECAY")?"warn":p30.maturity.includes("EXPANSION")?"good":"blue"));
+ set("p30Conflict","CONFLICT "+Math.round((p30.conflict||0)*100)+"%"); cls("p30Conflict","pill "+(p30.conflict>=0.72?"bad":p30.conflict>=0.45?"warn":"good"));
+ set("p30Agreement",p30.agreement); cls("p30Agreement","pill "+(p30.agreement.includes("AGREES")?"good":p30.agreement.includes("OPPOSES")||p30.agreement.includes("CONFLICT")?"bad":"warn"));
+ set("p30PriceMass",p30.masses.price.toFixed(2)); set("p30DepthMass",p30.masses.depth.toFixed(2)); set("p30ThermalMass",Math.round(p30.masses.thermal*100)+"%"); set("p30FusionK",Math.round(p30.masses.K*100)+"%");
+ set("p31ZoneMain",p31.zone); cls("p31ZoneMain","big "+(p31.zone.includes("LONG")?"good":p31.zone.includes("SHORT")?"bad":p31.zone.includes("QUARANTINE")||p31.zone.includes("LATE")?"warn":"gold")); set("p31ZoneSub",p31.summary); set("p31Band","BAND "+p31.band); set("p31Invalidation","INVALIDATION "+p31.invalid); set("p31Target","TARGET "+p31.targets); set("p31Quality","QUALITY "+p31.quality+"%"); cls("p31Quality","pill "+(p31.quality>=72?"good":p31.quality>=50?"warn":"bad")); set("p31CandidateBand",p31.band); set("p31InvalidationBorder",p31.invalid); set("p31TargetTier",p31.targets); set("p31ZoneMaturity",p31.maturity); q("p31ZoneQualityFill").style.width=p31.quality+"%"; set("p31Sequential",p31.sequential); set("p31Conformal",p31.conformal); set("p31OptimalStop",p31.optimal); set("p31Lyapunov",p31.lyapunov);
+ renderP32Evidence(p32);
+ if(p30.bias!==P29.lastP30Bias||p30.maturity!==P29.lastP30Maturity){p30Log(p30.summary); P29.lastP30Bias=p30.bias; P29.lastP30Maturity=p30.maturity;}
+ if(p31.zone!==P29.lastP31Zone||p31.maturity!==P29.lastP31Maturity){p31Log(p31.summary); P29.lastP31Zone=p31.zone; P29.lastP31Maturity=p31.maturity;}
+ const depth=computeGravityDepthAuthority(logic); set("depthMain",depth.status); cls("depthMain","big "+(depth.level==="good"?"good":depth.level==="bad"?"bad":"warn")); set("depthSub",depth.note); set("depthAge","DEPTH AGE "+(depth.age===null?"—":depth.age+"s")); set("depthPressure","PRESSURE "+depth.pressure+"%"); set("depthLean","LEAN "+depth.lean); if(P29.depth){set("depthSpread","SPREAD "+Math.round(P29.depth.spreadTicks)+"t"); set("depthBidNotional",P29.depth.bidNotional.toFixed(2)); set("depthAskNotional",P29.depth.askNotional.toFixed(2)); set("depthImbalance",(P29.depth.imbalance*100).toFixed(1)+"%"); q("depthFill").style.width=depth.pressure+"%"}else{set("depthSpread","SPREAD —");set("depthBidNotional","—");set("depthAskNotional","—");set("depthImbalance","—");q("depthFill").style.width="0%"} if(logic.bias!==P29.lastBias||logic.posture!==P29.lastPosture){p29Log(logic.reason); P29.lastBias=logic.bias; P29.lastPosture=logic.posture}}
+window.exportP32Evidence=exportP32Evidence; window.clearP32Evidence=clearP32Evidence; window.PapillonP32ExportNow=exportP32Evidence; window.PapillonP32ClearLedger=clearP32Evidence;
+async function start(){loadPapillonCandles(); loadP32Evidence(); wireP32ExportButtons(); render(); await bootstrapPapillonCandles(); openPapillonBloodstream(); render(); setInterval(render,1000); setInterval(()=>{if((P29.lastTickAt&&now()-P29.lastTickAt>45000)||(P29.lastDepthAt&&now()-P29.lastDepthAt>45000)){p29Log("Papillon bloodstream watchdog reconnect");openPapillonBloodstream()}},15000); document.addEventListener("visibilitychange",()=>{if(!document.hidden){p29Log("Tab active; Papillon refresh display");render()}})}
+start();
+})();
+</script>
+</body>
+</html>
